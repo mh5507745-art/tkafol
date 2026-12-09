@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صندوق الشوامخ التكافلي | TKAFOL</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+body{background:#f5f8f6;color:#183c2b;line-height:1.9}
+header{background:#155c3b;color:white;text-align:center;padding:30px 15px}
+header h1{font-size:27px}
+header p{color:#d4eadc}
+nav{background:#10452e;display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding:10px}
+nav button{background:transparent;border:0;color:white;padding:10px 12px;cursor:pointer;font-size:14px;border-radius:8px}
+nav button:hover{background:#26734d}
+.container{max-width:1000px;margin:auto;padding:18px 13px}
+.page{display:none}
+.page.active{display:block}
+.hero{background:linear-gradient(135deg,#155c3b,#27875b);color:white;text-align:center;padding:35px 18px;border-radius:16px;margin-bottom:20px}
+.hero h2{font-size:25px}
+.hero p{color:#e1f3e7;margin-top:10px}
+.card,.admin-card,.form-card{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 12px #0000000b}
+.card h3,.admin-card h3,.form-card h3{color:#155c3b;border-right:4px solid #27875b;padding-right:10px;margin-bottom:12px}
+.stats,.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:12px 0}
+.stat,.stat-card{background:#eaf5ee;padding:15px 8px;text-align:center;border-radius:10px}
+.stat strong,.stat-card strong{display:block;font-size:21px;color:#155c3b}
+.stat-card h4{font-size:13px;margin-bottom:5px}
+.stat-card small{color:#777}
+.progress{height:16px;background:#e0e9e3;border-radius:20px;overflow:hidden;margin:17px 0}
+.progress-bar{height:100%;width:0%;background:#20a466;transition:width .5s}
+.main-btn,.secondary-btn{width:100%;padding:13px;border:0;border-radius:9px;font-size:15px;cursor:pointer;margin-top:12px}
+.main-btn{background:#155c3b;color:white}
+.main-btn:hover{background:#10452e}
+.secondary-btn{background:#eaf5ee;color:#155c3b;border:1px solid #c6dfcf}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #d5e1d9;border-radius:8px;font-size:15px;background:white}
+label{font-weight:bold;font-size:14px}
+textarea{min-height:100px}
+.bank,.week-box{background:#eaf5ee;padding:18px;border-radius:12px;text-align:center;margin:12px 0;border:1px solid #c6dfcf}
+.account{font-size:24px;font-weight:bold;direction:ltr;color:#155c3b}
+.note{background:#fff8e7;padding:13px;border-right:4px solid #e6b84b;border-radius:8px;margin:15px 0;font-size:14px}
+.back-btn{background:#eaf5ee;color:#155c3b;border:0;padding:9px 15px;border-radius:8px;cursor:pointer;margin-bottom:15px}
+.batch{background:#eaf5ee;border:2px solid #b5d7c2;padding:22px;border-radius:13px;text-align:center;cursor:pointer}
+.batch h2{color:#155c3b}
+.majors{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:15px}
+.major{background:#155c3b;color:white;padding:20px 8px;border-radius:11px;text-align:center;cursor:pointer}
+.major:hover{background:#27875b}
+.hidden{display:none!important}
+.message{background:#eaf5ee;padding:12px;border-radius:8px;margin-top:12px;display:none}
+.section-title{background:#eaf5ee;padding:18px;border-radius:12px;margin-bottom:18px}
+.section-title h2{color:#155c3b}
+.admin-welcome{background:linear-gradient(135deg,#155c3b,#27875b);color:white;padding:20px;border-radius:12px;margin-bottom:18px}
+.admin-welcome p{color:#e1f3e7}
+.admin-item{background:#f5f9f6;border:1px solid #e1ebe4;border-radius:10px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.admin-item p{margin:5px 0;font-size:14px}
+.admin-actions{display:flex;gap:8px;margin-top:12px}
+.admin-actions button{flex:1;padding:10px;border:0;border-radius:7px;cursor:pointer;color:white}
+.approve-btn{background:#16834b}
+.reject-btn{background:#bd4545}
+.pending-label{color:#bd8113;font-weight:bold}
+.approved-label{color:#16834b;font-weight:bold}
+.rejected-label{color:#bd4545;font-weight:bold}
+.student-row{background:#f5f9f6;border:1px solid #e1ebe4;padding:12px;border-radius:9px;margin:8px 0}
+.student-row strong{display:block}
+.paid{color:#16834b;font-weight:bold}
+.unpaid{color:#bd4545;font-weight:bold}
+.archive-item{background:#f5f9f6;padding:13px;border-radius:8px;margin:8px 0;border:1px solid #e1ebe4}
+.admin-section-title{margin-top:22px}
+footer{background:#10452e;color:white;text-align:center;padding:25px 10px;margin-top:25px}
+button:disabled{opacity:.6;cursor:not-allowed}
+@media(max-width:500px){
+header h1{font-size:22px}
+.hero h2{font-size:21px}
+.admin-actions{flex-direction:column}
+.card,.admin-card,.form-card{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>صندوق الشوامخ التكافلي</h1>
+<p>نحن إن دعانا المجد نرتقي</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">الرئيسية</button>
+<button onclick="showPage('payment')">ساهم معنا</button>
+<button onclick="showPage('students')">طلاب الدفعة 30</button>
+<button onclick="showHelp()">طلب مساعدة</button>
+<button onclick="showPage('admin')">الإدارة</button>
+</nav>
+
+<div class="container">
+
+<!-- الرئيسية -->
+<section id="home" class="page active">
+
+<div class="hero">
+<h2>معاً نرتقي، وبالتكافل نقوى</h2>
+<p>يد تمتد بالعطاء وقلوب تتحد بالوفاء لنصنع أثراً يبقى.</p>
+</div>
+
+<div class="card">
+<h3>نبذة عن الصندوق</h3>
+<p>صندوق الشوامخ التكافلي مبادرة طلابية أُنشئت بتاريخ 19 يونيو 2026م بمبادرة من أبناء الدفعة 30 – الشوامخ، بهدف تعزيز قيم التكافل والتعاون والتراحم بين الطلاب.</p>
+<p>يعمل الصندوق على جمع المساهمات المالية والعينية وتوجيهها لدعم الطلاب المستحقين والمساهمة في سداد الرسوم الدراسية، إلى جانب تنظيم المبادرات والأنشطة التي تخدم أبناء الدفعة.</p>
+<p>رسالتنا بناء مجتمع طلابي متماسك يكون فيه أبناء الشوامخ سنداً وعوناً لبعضهم البعض. 🤝❤️</p>
+</div>
+
+<div class="card">
+<h3>نظام الاشتراك الأسبوعي</h3>
+<div class="week-box">
+<p>قيمة الاشتراك الأسبوعي لكل طالب</p>
+<strong>1,000 جنيه سوداني</strong>
+<p>تبدأ دورة جديدة كل يوم سبت وتنتهي يوم الجمعة.</p>
+</div>
+
+<div class="stats">
+<div class="stat"><strong id="collected">0</strong><span>المبالغ المعتمدة هذا الأسبوع</span></div>
+<div class="stat"><strong id="remaining">179,000</strong><span>المتبقي من الهدف الأسبوعي</span></div>
+<div class="stat"><strong id="percentage">0%</strong><span>نسبة الإنجاز</span></div>
+</div>
+
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+<p style="text-align:center;font-size:12px;color:#777">يتم تحديث المساهمات بعد اعتمادها من الإدارة.</p>
+</div>
+
+<div class="card">
+<h3>الهدف العام للصندوق</h3>
+<div class="week-box">
+<p>الهدف المالي العام</p>
+<strong>3,500,000 جنيه سوداني</strong>
+</div>
+</div>
+
+<div class="card">
+<h3>ساهم في صناعة الأثر</h3>
+<p>مساهمتك مهما كان حجمها تصنع فرقاً.</p>
+<button class="main-btn" onclick="showPage('payment')">ساهم معنا الآن</button>
+</div>
+
+<div class="card">
+<h3>طلاب الشوامخ</h3>
+<p>تعرف على تخصصات طلاب الدفعة 30.</p>
+<button class="main-btn" onclick="showPage('students')">عرض التخصصات</button>
+</div>
+
+<div class="card">
+<h3>هل تحتاج إلى مساعدة؟</h3>
+<p>يمكنك إرسال طلبك بصورة سرية إلى إدارة الصندوق.</p>
+<button class="secondary-btn" onclick="showHelp()">تقديم طلب مساعدة</button>
+</div>
+
+</section>
+
+<!-- المساهمة -->
+<section id="payment" class="page">
+
+<button class="back-btn" onclick="showPage('home')">← العودة للرئيسية</button>
+
+<div class="hero">
+<h2>ساهم معنا ❤️</h2>
+<p>بالعطاء نصنع الفرق.</p>
+</div>
+
+<div class="card">
+<h3>الاشتراك الأسبوعي</h3>
+<div class="week-box">
+<p>قيمة اشتراك الطالب لهذا الأسبوع</p>
+<strong>1,000 جنيه سوداني</strong>
+<p>ينتهي الاشتراك يوم الجمعة، وتبدأ دورة جديدة يوم السبت.</p>
+</div>
+
+<h3>بيانات التحويل</h3>
+<div class="bank">
+<h3>بنكك BANKAK</h3>
+<p>رقم الحساب</p>
+<div class="account">9387649</div>
+<p>باسم: عبدالرحيم عادل عبدالرحيم</p>
+</div>
+
+<div class="bank">
+<h3>فوري</h3>
+<p>رقم الحساب</p>
+<div class="account">5185209</div>
+<p>باسم: عبدالرحيم عادل عبدالرحيم</p>
+</div>
+
+<div class="note">
+بعد إتمام التحويل، يرجى تعبئة نموذج تأكيد المساهمة. ستظهر علامة التأكيد بجانب اسمك بعد مراجعة الإدارة واعتماد مساهمتك.
+</div>
+</div>
+
+<div class="card">
+<h3>تأكيد المساهمة بعد التحويل</h3>
+
+<form id="donationForm">
+
+<label>الاسم الكامل</label>
+<input id="donorName" required>
+
+<label>رقم الهاتف</label>
+<input id="donorPhone" type="tel" required>
+
+<label>نوع المساهمة</label>
+<select id="donorType" required>
+<option value="">اختر نوع المساهمة</option>
+<option value="طالب">طالب من الدفعة 30</option>
+<option value="خارجي">مساهم خارجي</option>
+</select>
+
+<div id="studentDetails" class="hidden">
+<label>التخصص</label>
+<select id="donorMajor">
+<option value="">اختر التخصص</option>
+<option value="إدارة أعمال">إدارة أعمال</option>
+<option value="محاسبة">محاسبة</option>
+<option value="اقتصاد">اقتصاد</option>
+</select>
+
+<label>رمز الطالب الفريد</label>
+<input id="donorStudentKey" placeholder="أدخل رمزك الطلابي" autocomplete="off">
+</div>
+
+<label>المبلغ المحول بالجنيه السوداني</label>
+<input id="donorAmount" type="number" min="1" required>
+
+<label>طريقة التحويل</label>
+<select id="paymentMethod" required>
+<option value="">اختر الطريقة</option>
+<option value="بنكك">بنكك</option>
+<option value="فوري">فوري</option>
+</select>
+
+<label>رقم عملية التحويل أو مرجعها</label>
+<input id="transaction" required>
+
+<label>ملاحظات إضافية</label>
+<textarea id="donationNote"></textarea>
+
+<button class="main-btn" id="donationSubmit" type="submit">إرسال إشعار المساهمة</button>
+</form>
+
+<div class="message" id="donationMessage"></div>
+</div>
+
+</section>
+
+<!-- الطلاب -->
+<section id="students" class="page">
+
+<button class="back-btn" onclick="showPage('home')">← العودة للرئيسية</button>
+
+<div class="hero">
+<h2>طلاب الدفعة 30</h2>
+<p>الشوامخ يجمعنا، والتكافل يقوينا.</p>
+</div>
+
+<div class="card">
+<h3>التخصصات</h3>
+<p>اختر التخصص لعرض بياناته.</p>
+
+<div class="batch" onclick="toggleMajors()">
+<h2>الدفعة 30</h2>
+<p>اضغط هنا لعرض التخصصات</p>
+</div>
+
+<div id="majors" class="majors hidden">
+<div class="major" onclick="showStudents('إدارة أعمال')">🏢<br>إدارة أعمال<br>62 طالباً</div>
+<div class="major" onclick="showStudents('محاسبة')">🧮<br>محاسبة<br>64 طالباً</div>
+<div class="major" onclick="showStudents('اقتصاد')">📊<br>اقتصاد<br>53 طالباً</div>
+</div>
+</div>
+
+<div class="card hidden" id="studentArea">
+<h3 id="majorTitle"></h3>
+<p>حالة أسماء الطلاب ومساهماتهم التفصيلية متاحة لإدارة الصندوق فقط.</p>
+<p id="studentCount"></p>
+</div>
+
+</section>
+
+<!-- المساعدة -->
+<section id="help" class="page">
+
+<button class="back-btn" onclick="showPage('home')">← العودة للرئيسية</button>
+
+<div class="hero">
+<h2>طلب مساعدة</h2>
+<p>نحن هنا لنكون سنداً لبعضنا البعض.</p>
+</div>
+
+<div class="card">
+<h3>بيانات طلب المساعدة</h3>
+<p>املأ البيانات التالية حتى تتمكن الإدارة من مراجعة طلبك.</p>
+
+<form id="helpForm">
+<label>الاسم الرباعي</label>
+<input id="helpName" required>
+
+<label>رقم الهاتف</label>
+<input id="helpPhone" type="tel" required>
+
+<label>التخصص</label>
+<select id="helpMajor" required>
+<option value="">اختر التخصص</option>
+<option value="إدارة أعمال">إدارة أعمال</option>
+<option value="محاسبة">محاسبة</option>
+<option value="اقتصاد">اقتصاد</option>
+</select>
+
+<label>المبلغ المطلوب</label>
+<input id="helpAmount" type="number" min="1" required>
+
+<label>تفاصيل الطلب</label>
+<textarea id="helpProblem" required></textarea>
+
+<button class="main-btn" id="helpSubmit" type="submit">إرسال طلب المساعدة</button>
+</form>
+
+<div class="message" id="helpMessage"></div>
+<p style="font-size:12px;color:#888;margin-top:10px">بيانات طلبك لا تظهر للزوار، وتكون مخصصة لإدارة الصندوق.</p>
+</div>
+
+</section>
+
+<!-- لوحة الإدارة -->
+<section id="admin" class="page">
+
+<div class="section-title">
+<h2>لوحة الإدارة</h2>
+<p>إدارة ومتابعة صندوق الشوامخ التكافلي</p>
+</div>
+
+<div id="adminLogin" class="form-card">
+<h3>تسجيل دخول الإدارة 🔐</h3>
+
+<form id="adminLoginForm">
+<label>البريد الإلكتروني</label>
+<input type="email" id="adminEmail" required placeholder="أدخل بريد المدير">
+
+<label>كلمة المرور</label>
+<input type="password" id="adminPassword" required placeholder="أدخل كلمة المرور">
+
+<button type="submit" class="main-btn" id="loginButton">تسجيل الدخول</button>
+<p id="adminLoginMessage"></p>
+</form>
+</div>
+
+<div id="adminDashboard" class="hidden">
+
+<div class="admin-welcome">
+<h3>مرحباً بك في لوحة الإدارة 👋</h3>
+<p>صندوق الشوامخ التكافلي</p>
+<p id="adminWeekLabel"></p>
+</div>
+
+<!-- الإحصائيات -->
+<div class="admin-card">
+<h3>الإحصائيات العامة</h3>
+
+<div class="stats-grid">
+
+<div class="stat-card">
+<h4>إجمالي الطلاب</h4>
+<strong id="rosterTotal">0</strong>
+</div>
+
+<div class="stat-card">
+<h4>المسددون هذا الأسبوع</h4>
+<strong id="paidStudents">0</strong>
+</div>
+
+<div class="stat-card">
+<h4>غير المسددين</h4>
+<strong id="unpaidStudents">0</strong>
+</div>
+
+<div class="stat-card">
+<h4>المبالغ المعتمدة هذا الأسبوع</h4>
+<strong id="adminCollected">0</strong>
+<small>جنيه سوداني</small>
+</div>
+
+<div class="stat-card">
+<h4>المساهمات المعلقة</h4>
+<strong id="adminPending">0</strong>
+</div>
+
+<div class="stat-card">
+<h4>طلبات المساعدة</h4>
+<strong id="adminHelpCount">0</strong>
+</div>
+
+</div>
+</div>
+
+<!-- إدارة الطلاب -->
+<div class="admin-card">
+<h3>إدارة الطلاب وحالة الاشتراك</h3>
+
+<label>التخصص</label>
+<select id="adminMajorFilter">
+<option value="">كل التخصصات</option>
+<option value="إدارة أعمال">إدارة أعمال</option>
+<option value="محاسبة">محاسبة</option>
+<option value="اقتصاد">اقتصاد</option>
+</select>
+
+<label>البحث عن طالب</label>
+<input type="search" id="adminStudentSearch" placeholder="اكتب اسم الطالب أو رمزه...">
+
+<p id="rosterWeekLabel"></p>
+<div id="adminStudentList">جارٍ تحميل الطلاب...</div>
+</div>
+
+<!-- مراجعة المساهمات -->
+<div class="admin-card">
+<h3>مراجعة المساهمات ⏳</h3>
+<div id="adminContributions">جارٍ تحميل المساهمات...</div>
+</div>
+
+
+
+<!-- الأرشيف -->
+<div class="admin-card">
+<h3>أرشيف الاشتراكات الأسبوعية 📚</h3>
+<p>يحتفظ النظام بسجلات الأسابيع السابقة، ولا يحذفها عند بداية أسبوع جديد.</p>
+<div id="weeklyArchive">جارٍ تحميل الأرشيف...</div>
+</div>
+
+<!-- المساعدة -->
+<div class="admin-card">
+<h3>طلبات المساعدة</h3>
+<div id="adminRequests">جارٍ تحميل الطلبات...</div>
+</div>
+
+<button id="adminLogoutBtn" class="main-btn" style="background:#b42318">تسجيل الخروج</button>
+
+</div>
+</section>
+
+</div>
+
+<footer>
+<p>صندوق الشوامخ التكافلي | TKAFOL</p>
+<p>نحن إن دعانا المجد نرتقي</p>
+</footer>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getAuth,
+signInWithEmailAndPassword,
+onAuthStateChanged,
+signOut
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+getFirestore,
+collection,
+addDoc,
+getDocs,
+getDoc,
+doc,
+updateDoc,
+serverTimestamp,
+query,
+where
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+/* إعدادات Firebase */
+
+const firebaseConfig = {
+apiKey: "AIzaSyC9Q60FF4eq05zUDR9Q_gSwnq5jxKfL1x0",
+authDomain: "sanad-7a724.firebaseapp.com",
+projectId: "sanad-7a724",
+storageBucket: "sanad-7a724.firebasestorage.app",
+messagingSenderId: "715618921046",
+appId: "1:715618921046:web:68336773ac35dfefdfe9f7"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+
+/* إعدادات الصندوق */
+
+const WEEKLY_GOAL = 179000;
+const WEEKLY_STUDENT_AMOUNT = 1000;
+
+let isAdmin = false;
+let currentWeek = "";
+let allRosterStudents = [];
+let currentPaidKeys = new Set();
+let allContributions = [];
+let allRequests = [];
+
+
+/* أدوات عامة */
+
+function el(id){
+return document.getElementById(id);
+}
+
+function escapeHTML(value){
+return String(value ?? "")
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+}
+
+function formatMoney(value){
+return Number(value || 0).toLocaleString("en-US");
+}
+
+function showMessage(id,message,color="#16834b"){
+const box = el(id);
+if(!box) return;
+box.textContent = message;
+box.style.color = color;
+box.style.display = "block";
+}
+
+function getMajorName(value){
+
+const majors = {
+management:"إدارة أعمال",
+accounting:"محاسبة",
+economics:"اقتصاد"
+};
+
+return majors[value] || value || "غير محدد";
+
+}
+
+
+/* حساب الأسبوع من السبت إلى الجمعة */
+
+function getCurrentWeek(){
+
+const now = new Date();
+const daysSinceSaturday = (now.getDay() + 1) % 7;
+
+const saturday = new Date(now);
+saturday.setDate(now.getDate() - daysSinceSaturday);
+saturday.setHours(0,0,0,0);
+
+const year = saturday.getFullYear();
+const month = String(saturday.getMonth()+1).padStart(2,"0");
+const day = String(saturday.getDate()).padStart(2,"0");
+
+const friday = new Date(saturday);
+friday.setDate(saturday.getDate()+6);
+
+return {
+id:`${year}-${month}-${day}`,
+start:saturday,
+end:friday
+};
+
+}
+
+
+function updateWeekLabels(){
+
+const week = getCurrentWeek();
+currentWeek = week.id;
+
+const label = `الأسبوع الحالي: ${week.id} — ينتهي يوم الجمعة`;
+
+if(el("adminWeekLabel")){
+el("adminWeekLabel").textContent = label;
+}
+
+if(el("rosterWeekLabel")){
+el("rosterWeekLabel").textContent = label;
+}
+
+}
+
+updateWeekLabels();
+
+
+/* التنقل بين الصفحات */
+
+window.showPage = function(pageId){
+
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.remove("active");
+});
+
+const page = el(pageId);
+
+if(page){
+page.classList.add("active");
+}
+
+window.scrollTo({top:0,behavior:"smooth"});
+
+if(pageId === "admin" && isAdmin){
+loadAdminData();
+}
+
+};
+
+window.showHelp = function(){
+window.showPage("help");
+};
+
+
+/* فتح وإغلاق التخصصات */
+
+window.toggleMajors = function(){
+
+const majors = el("majors");
+
+if(!majors) return;
+
+majors.classList.toggle("hidden");
+
+};
+
+
+/* عرض التخصص العام دون كشف أسماء الطلاب */
+
+window.showStudents = function(major){
+
+el("studentArea").classList.remove("hidden");
+
+el("majorTitle").textContent = "تخصص " + major;
+
+const counts = {
+"إدارة أعمال":62,
+"محاسبة":64,
+"اقتصاد":53
+};
+
+el("studentCount").textContent =
+"العدد المعلن: " + counts[major] + " طالباً. تفاصيل الأسماء وحالة السداد متاحة لإدارة الصندوق.";
+
+};
+
+
+/* تغيير نوع المساهمة */
+
+el("donorType").addEventListener("change",function(){
+
+const isStudent = this.value === "طالب";
+
+el("studentDetails").classList.toggle("hidden",!isStudent);
+
+el("donorMajor").required = isStudent;
+el("donorStudentKey").required = isStudent;
+
+if(isStudent){
+
+el("donorAmount").value = WEEKLY_STUDENT_AMOUNT;
+el("donorAmount").readOnly = true;
+
+}else{
+
+el("donorAmount").value = "";
+el("donorAmount").readOnly = false;
+
+}
+
+});
+
+
+/* إرسال المساهمة */
+
+el("donationForm").addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+const button = el("donationSubmit");
+button.disabled = true;
+
+const type = el("donorType").value;
+const name = el("donorName").value.trim();
+const phone = el("donorPhone").value.trim();
+const amount = Number(el("donorAmount").value);
+const major = el("donorMajor").value;
+const studentKey = el("donorStudentKey").value.trim();
+const method = el("paymentMethod").value;
+const transaction = el("transaction").value.trim();
+const note = el("donationNote").value.trim();
+
+if(!name || !phone || !amount || amount <= 0){
+
+showMessage(
+"donationMessage",
+"يرجى التأكد من إدخال جميع البيانات بصورة صحيحة.",
+"#bd4545"
+);
+
+button.disabled = false;
+return;
+
+}
+
+if(type === "طالب"){
+
+if(!major || !studentKey){
+
+showMessage(
+"donationMessage",
+"يرجى إدخال التخصص ورمز الطالب.",
+"#bd4545"
+);
+
+button.disabled = false;
+return;
+
+}
+
+if(amount !== WEEKLY_STUDENT_AMOUNT){
+
+showMessage(
+"donationMessage",
+"قيمة اشتراك الطالب الأسبوعي 1,000 جنيه.",
+"#bd4545"
+);
+
+button.disabled = false;
+return;
+
+}
+
+}
+
+try{
+
+await addDoc(collection(db,"contributions"),{
+
+donor_name:name,
+donor_phone:phone,
+donor_type:type,
+amount:amount,
+major:major,
+student_key:type === "طالب" ? studentKey : "",
+payment_method:method,
+transaction:transaction,
+note:note,
+week_id:getCurrentWeek().id,
+status:"pending",
+created_at:serverTimestamp()
+
+});
+
+showMessage(
+"donationMessage",
+"تم إرسال إشعار المساهمة بنجاح. ستتم مراجعته من الإدارة."
+);
+
+el("donationForm").reset();
+el("studentDetails").classList.add("hidden");
+
+}catch(error){
+
+console.error(error);
+
+showMessage(
+"donationMessage",
+"تعذر إرسال المساهمة. حاول مرة أخرى.",
+"#bd4545"
+);
+
+}
+
+button.disabled = false;
+
+});
+
+
+/* إرسال طلب المساعدة */
+
+el("helpForm").addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+const button = el("helpSubmit");
+button.disabled = true;
+
+try{
+
+await addDoc(collection(db,"requests"),{
+
+name:el("helpName").value.trim(),
+phone:el("helpPhone").value.trim(),
+major:el("helpMajor").value,
+amount:Number(el("helpAmount").value),
+problem:el("helpProblem").value.trim(),
+status:"pending",
+created_at:serverTimestamp()
+
+});
+
+showMessage(
+"helpMessage",
+"تم إرسال طلب المساعدة بنجاح. نسأل الله أن ييسر أمرك."
+);
+
+el("helpForm").reset();
+
+}catch(error){
+
+console.error(error);
+
+showMessage(
+"helpMessage",
+"تعذر إرسال الطلب. حاول مرة أخرى.",
+"#bd4545"
+);
+
+}
+
+button.disabled = false;
+
+});
+
+
+/* التحقق من صلاحية المدير */
+
+async function verifyAdmin(user){
+
+try{
+
+const adminRef = doc(db,"admins",user.uid);
+const adminSnap = await getDoc(adminRef);
+
+return adminSnap.exists() &&
+adminSnap.data().role === "admin";
+
+}catch(error){
+
+console.error(error);
+return false;
+
+}
+
+}
+
+
+/* تسجيل دخول المدير */
+
+el("adminLoginForm").addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+const button = el("loginButton");
+button.disabled = true;
+
+showMessage(
+"adminLoginMessage",
+"جارٍ تسجيل الدخول...",
+"#155c3b"
+);
+
+try{
+
+await signInWithEmailAndPassword(
+auth,
+el("adminEmail").value.trim(),
+el("adminPassword").value
+);
+
+}catch(error){
+
+console.error(error);
+
+showMessage(
+"adminLoginMessage",
+"تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور.",
+"#bd4545"
+);
+
+}
+
+button.disabled = false;
+
+});
+
+
+/* متابعة تسجيل الدخول */
+
+onAuthStateChanged(auth,async function(user){
+
+if(!user){
+
+isAdmin = false;
+
+el("adminLogin").classList.remove("hidden");
+el("adminDashboard").classList.add("hidden");
+
+return;
+
+}
+
+const allowed = await verifyAdmin(user);
+
+if(!allowed){
+
+isAdmin = false;
+
+el("adminLogin").classList.remove("hidden");
+el("adminDashboard").classList.add("hidden");
+
+await signOut(auth);
+
+showMessage(
+"adminLoginMessage",
+"هذا الحساب لا يمتلك صلاحيات الإدارة.",
+"#bd4545"
+);
+
+return;
+
+}
+
+isAdmin = true;
+
+el("adminLogin").classList.add("hidden");
+el("adminDashboard").classList.remove("hidden");
+
+await loadAdminData();
+
+});
+
+
+/* تحميل البيانات من Firestore */
+
+async function loadAdminData(){
+
+if(!isAdmin) return;
+
+updateWeekLabels();
+
+try{
+
+const [
+contributionsSnap,
+requestsSnap,
+studentsSnap
+] = await Promise.all([
+
+getDocs(collection(db,"contributions")),
+getDocs(collection(db,"requests")),
+getDocs(collection(db,"students"))
+
+]);
+
+allContributions = contributionsSnap.docs.map(item=>({
+
+id:item.id,
+...item.data()
+
+}));
+
+allRequests = requestsSnap.docs.map(item=>({
+
+id:item.id,
+...item.data()
+
+}));
+
+allRosterStudents = studentsSnap.docs.map(item=>({
+
+id:item.id,
+...item.data()
+
+}));
+
+const weekId = getCurrentWeek().id;
+
+const currentContributions = allContributions.filter(item=>
+item.week_id === weekId
+);
+
+const approved = currentContributions.filter(item=>
+item.status === "approved"
+);
+
+const pending = currentContributions.filter(item=>
+item.status === "pending"
+);
+
+const collected = approved.reduce((sum,item)=>
+sum + Number(item.amount || 0),0
+);
+
+currentPaidKeys = new Set(
+
+approved
+.filter(item=>
+item.donor_type === "طالب" ||
+item.donor_type === "student"
+)
+.map(item=>item.student_key)
+.filter(Boolean)
+
+);
+
+const paidCount = allRosterStudents.filter(student=>
+currentPaidKeys.has(student.student_key)
+).length;
+
+const unpaidCount = Math.max(
+0,
+allRosterStudents.length-paidCount
+);
+
+el("adminCollected").textContent = formatMoney(collected);
+el("adminPending").textContent = pending.length;
+
+el("adminHelpCount").textContent =
+allRequests.filter(item=>item.status === "pending").length;
+
+el("rosterTotal").textContent = allRosterStudents.length;
+el("paidStudents").textContent = paidCount;
+el("unpaidStudents").textContent = unpaidCount;
+
+renderStudentRoster();
+renderContributions();
+renderWeeklyArchive();
+renderHelpRequests();
+
+updateHomeStatistics();
+
+}catch(error){
+
+console.error(error);
+
+alert(
+"تعذر تحميل بيانات الإدارة. تحقق من قواعد Firestore وصلاحيات المدير."
+);
+
+}
+
+}
+
+/* تحديث إحصائيات الصفحة الرئيسية */
+
+async function updateHomeStatistics(){
+
+/*
+لا نقرأ مجموعة contributions للزوار،
+لأن بيانات المساهمين خاصة بالإدارة.
+*/
+
+if(!isAdmin) return;
+
+try{
+
+const weekId = getCurrentWeek().id;
+
+let collected = 0;
+
+allContributions.forEach(item=>{
+
+if(item.week_id === weekId && item.status === "approved"){
+collected += Number(item.amount || 0);
+}
+
+});
+
+const remaining = Math.max(0,WEEKLY_GOAL-collected);
+const percentage = Math.min(100,(collected/WEEKLY_GOAL)*100);
+
+el("collected").textContent = formatMoney(collected);
+el("remaining").textContent = formatMoney(remaining);
+el("percentage").textContent = percentage.toFixed(1)+"%";
+el("progressBar").style.width = percentage+"%";
+
+}catch(error){
+
+console.error("Home statistics:",error);
+
+}
+
+}
+
+
+/* عرض الطلاب في الإدارة */
+
+function renderStudentRoster(){
+
+if(!isAdmin) return;
+
+const container = el("adminStudentList");
+
+if(!allRosterStudents.length){
+
+container.innerHTML =
+"<p>لم يتم العثور على سجلات الطلاب في قاعدة البيانات.</p>";
+
+return;
+
+}
+
+filterAdminRoster();
+
+}
+
+
+function filterAdminRoster(){
+
+if(!isAdmin) return;
+
+const container = el("adminStudentList");
+
+const selectedMajor = el("adminMajorFilter").value;
+const searchText = el("adminStudentSearch").value.trim().toLowerCase();
+
+const filtered = allRosterStudents.filter(student=>{
+
+const name = String(student.name || "").toLowerCase();
+const key = String(student.student_key || "").toLowerCase();
+const major = getMajorName(student.major);
+
+return (!selectedMajor || major === selectedMajor) &&
+(name.includes(searchText) || key.includes(searchText));
+
+});
+
+if(!filtered.length){
+
+container.innerHTML = "<p>لا توجد نتائج مطابقة.</p>";
+return;
+
+}
+
+container.innerHTML = filtered.map(student=>{
+
+const paid = currentPaidKeys.has(student.student_key);
+
+return `
+<div class="student-row">
+
+<strong>${escapeHTML(student.name)}</strong>
+
+<p>التخصص: ${escapeHTML(getMajorName(student.major))}</p>
+
+<p>رمز الطالب: ${escapeHTML(student.student_key)}</p>
+
+<p class="${paid ? "paid":"unpaid"}">
+${paid ? "✓ مسدد لهذا الأسبوع":"✕ غير مسدد لهذا الأسبوع"}
+</p>
+
+</div>
+`;
+
+}).join("");
+
+}
+
+el("adminMajorFilter").addEventListener("change",filterAdminRoster);
+el("adminStudentSearch").addEventListener("input",filterAdminRoster);
+
+
+/* حالة المساهمة */
+
+function statusLabel(status){
+
+if(status === "approved"){
+return '<span class="approved-label">معتمدة ✓</span>';
+}
+
+if(status === "rejected"){
+return '<span class="rejected-label">مرفوضة ✕</span>';
+}
+
+return '<span class="pending-label">قيد المراجعة</span>';
+
+}
+
+
+/* مراجعة المساهمات المعلقة فقط */
+
+function renderContributions(){
+
+if(!isAdmin) return;
+
+const container = el("adminContributions");
+
+const pending = allContributions
+.filter(item=>item.status === "pending")
+.sort((a,b)=>
+(b.created_at?.seconds || 0) -
+(a.created_at?.seconds || 0)
+);
+
+if(!pending.length){
+
+container.innerHTML =
+"<p style='color:#16834b;font-weight:bold'>لا توجد مساهمات معلقة حالياً ✓</p>";
+
+return;
+
+}
+
+container.innerHTML = pending.map(item=>{
+
+const type =
+item.donor_type === "طالب" ||
+item.donor_type === "student"
+? "طالب من الدفعة 30"
+: "مساهم خارجي";
+
+return `
+<div class="admin-item">
+
+<h4>${escapeHTML(item.donor_name || "غير معروف")}</h4>
+
+<p>رقم الهاتف: ${escapeHTML(item.donor_phone || "غير مسجل")}</p>
+
+<p>نوع المساهمة: ${type}</p>
+
+<p>التخصص: ${escapeHTML(getMajorName(item.major))}</p>
+
+<p>رمز الطالب: ${escapeHTML(item.student_key || "—")}</p>
+
+<p>المبلغ: ${formatMoney(item.amount)} جنيه</p>
+
+<p>طريقة التحويل: ${escapeHTML(item.payment_method || "—")}</p>
+
+<p>رقم العملية: ${escapeHTML(item.transaction || "—")}</p>
+
+<p>ملاحظات: ${escapeHTML(item.note || "لا توجد")}</p>
+
+<p>الأسبوع: ${escapeHTML(item.week_id || "غير محدد")}</p>
+
+<p>الحالة: <span class="pending-label">قيد المراجعة</span></p>
+
+<div class="admin-actions">
+
+<button class="approve-btn"
+onclick="changeContributionStatus('${item.id}','approved')">
+اعتماد ✓
+</button>
+
+<button class="reject-btn"
+onclick="changeContributionStatus('${item.id}','rejected')">
+رفض ✕
+</button>
+
+</div>
+
+</div>
+`;
+
+}).join("");
+
+}
+
+
+
+
+/* اعتماد أو رفض المساهمة */
+
+window.changeContributionStatus = async function(id,newStatus){
+
+if(!isAdmin) return;
+
+if(!["approved","rejected"].includes(newStatus)) return;
+
+const question = newStatus === "approved"
+? "هل تريد اعتماد هذه المساهمة؟"
+: "هل تريد رفض هذه المساهمة؟";
+
+if(!confirm(question)) return;
+
+try{
+
+const contributionRef = doc(db,"contributions",id);
+
+const contributionSnap = await getDoc(contributionRef);
+
+if(!contributionSnap.exists()){
+
+alert("المساهمة غير موجودة.");
+return;
+
+}
+
+const contribution = contributionSnap.data();
+
+if(contribution.status !== "pending"){
+
+alert("تمت مراجعة هذه المساهمة مسبقاً.");
+
+await loadAdminData();
+
+return;
+
+}
+
+
+/* التحقق من الطالب */
+
+if(
+newStatus === "approved" &&
+(
+contribution.donor_type === "طالب" ||
+contribution.donor_type === "student"
+)
+){
+
+if(!contribution.student_key){
+
+alert("لا يمكن اعتماد مساهمة طالب بدون رمز الطالب.");
+return;
+
+}
+
+if(Number(contribution.amount) !== WEEKLY_STUDENT_AMOUNT){
+
+alert("قيمة اشتراك الطالب يجب أن تكون 1000 جنيه.");
+return;
+
+}
+
+const studentQuery = query(
+collection(db,"students"),
+where("student_key","==",contribution.student_key)
+);
+
+const studentSnap = await getDocs(studentQuery);
+
+if(studentSnap.empty){
+
+alert("رمز الطالب غير موجود في قائمة الطلاب.");
+return;
+
+}
+
+const studentData = studentSnap.docs[0].data();
+
+if(
+getMajorName(studentData.major) !==
+getMajorName(contribution.major)
+){
+
+alert("التخصص لا يطابق بيانات الطالب.");
+return;
+
+}
+
+
+/* منع تكرار اعتماد اشتراك الطالب في الأسبوع نفسه */
+
+const duplicate = allContributions.some(item=>
+item.id !== id &&
+item.student_key === contribution.student_key &&
+item.week_id === contribution.week_id &&
+item.status === "approved"
+);
+
+if(duplicate){
+
+alert("هذا الطالب لديه اشتراك معتمد لهذا الأسبوع.");
+return;
+
+}
+
+}
+
+
+/* حفظ قرار الإدارة */
+
+await updateDoc(contributionRef,{
+
+status:newStatus,
+reviewed_at:serverTimestamp()
+
+});
+
+alert(
+newStatus === "approved"
+? "تم اعتماد المساهمة بنجاح ✓"
+: "تم رفض المساهمة بنجاح ✕"
+);
+
+await loadAdminData();
+
+}catch(error){
+
+console.error(error);
+
+alert("تعذر تحديث المساهمة. تحقق من قواعد Firestore.");
+
+}
+
+};
+
+
+/* أرشيف الاشتراكات الأسبوعية */
+
+function renderWeeklyArchive(){
+
+if(!isAdmin) return;
+
+const container = el("weeklyArchive");
+
+const weeks = {};
+
+allContributions.forEach(item=>{
+
+if(!item.week_id) return;
+
+if(!weeks[item.week_id]){
+
+weeks[item.week_id] = {
+
+approvedAmount:0,
+approvedCount:0,
+pendingCount:0,
+rejectedCount:0,
+students:new Set()
+
+};
+
+}
+
+if(item.status === "approved"){
+
+weeks[item.week_id].approvedAmount += Number(item.amount || 0);
+
+weeks[item.week_id].approvedCount++;
+
+if(item.student_key){
+weeks[item.week_id].students.add(item.student_key);
+}
+
+}else if(item.status === "pending"){
+
+weeks[item.week_id].pendingCount++;
+
+}else if(item.status === "rejected"){
+
+weeks[item.week_id].rejectedCount++;
+
+}
+
+});
+
+const weekIds = Object.keys(weeks).sort().reverse();
+
+if(!weekIds.length){
+
+container.innerHTML =
+"<p>لا توجد سجلات في الأرشيف حتى الآن.</p>";
+
+return;
+
+}
+
+container.innerHTML = weekIds.map(weekId=>{
+
+const data = weeks[weekId];
+
+return `
+<div class="archive-item">
+
+<h4>أسبوع ${escapeHTML(weekId)}</h4>
+
+<p>المبالغ المعتمدة: ${formatMoney(data.approvedAmount)} جنيه</p>
+
+<p>المساهمات المعتمدة: ${data.approvedCount}</p>
+
+<p>الطلاب المسددون: ${data.students.size}</p>
+
+<p>المساهمات المعلقة: ${data.pendingCount}</p>
+
+<p>المساهمات المرفوضة: ${data.rejectedCount}</p>
+
+</div>
+`;
+
+}).join("");
+
+}
+
+
+/* طلبات المساعدة */
+
+function renderHelpRequests(){
+
+if(!isAdmin) return;
+
+const container = el("adminRequests");
+
+if(!allRequests.length){
+
+container.innerHTML =
+"<p>لا توجد طلبات مساعدة حالياً.</p>";
+
+return;
+
+}
+
+container.innerHTML = allRequests.map(item=>{
+
+return `
+<div class="admin-item">
+
+<h4>${escapeHTML(item.name || "غير معروف")}</h4>
+
+<p>رقم الهاتف: ${escapeHTML(item.phone || "غير مسجل")}</p>
+
+<p>التخصص: ${escapeHTML(getMajorName(item.major))}</p>
+
+<p>المبلغ المطلوب: ${formatMoney(item.amount)} جنيه</p>
+
+<p>التفاصيل:</p>
+
+<p style="white-space:pre-wrap">
+${escapeHTML(item.problem || "لا توجد تفاصيل")}
+</p>
+
+<p>الحالة: ${escapeHTML(item.status || "قيد المراجعة")}</p>
+
+</div>
+`;
+
+}).join("");
+
+}
+
+
+/* تسجيل الخروج */
+
+el("adminLogoutBtn").addEventListener("click",async function(){
+
+try{
+
+await signOut(auth);
+
+isAdmin = false;
+
+alert("تم تسجيل الخروج بنجاح.");
+
+}catch(error){
+
+console.error(error);
+
+alert("تعذر تسجيل الخروج.");
+
+}
+
+});
+
+
+/* تحديث الأسبوع عند بداية دورة جديدة */
+
+let lastKnownWeek = getCurrentWeek().id;
+
+setInterval(async function(){
+
+const newWeek = getCurrentWeek().id;
+
+if(newWeek !== lastKnownWeek){
+
+lastKnownWeek = newWeek;
+currentWeek = newWeek;
+
+updateWeekLabels();
+
+if(isAdmin){
+
+await loadAdminData();
+
+}
+
+}
+
+},60000);
+
+
+/* لا توجد قراءة عامة لمساهمات Firebase */
+
+el("collected").textContent = "—";
+el("remaining").textContent = "—";
+el("percentage").textContent = "—";
+el("progressBar").style.width = "0%";
+
+</script>
+
+</body>
+</html>
